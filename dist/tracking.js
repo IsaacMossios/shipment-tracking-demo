@@ -6,6 +6,23 @@ const sortOrder = document.querySelector('#order');
 const events = Array.from(historyList.children);
 let hideFeedback;
 
+// Only the published example is available. Do not show its status for another ID.
+const ids = new URLSearchParams(location.search).getAll('t');
+if (ids.length && (ids.length !== 1 || ids[0] !== number.textContent)) {
+  const header = document.createElement('div');
+  header.className = 'headline';
+  const title = document.createElement('h1');
+  title.textContent = 'Tracking number not found';
+  header.append(title);
+  const message = document.createElement('p');
+  message.textContent = 'This number does not match the fictional shipment. ';
+  const example = document.createElement('a');
+  example.href = '?t=' + encodeURIComponent(number.textContent);
+  example.textContent = 'View the simulation';
+  message.append(example);
+  document.querySelector('main').replaceChildren(header, message);
+}
+
 function notify(message) {
   clearTimeout(hideFeedback);
   feedback.textContent = message;
